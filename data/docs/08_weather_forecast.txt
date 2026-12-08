@@ -1,0 +1,5 @@
+Weather Forecasting Models
+Weather scientists combine observations from sensors, satellites, and stations.
+Computer models use algorithms and statistics to forecast conditions.
+A map displays regional patterns and expected storms.
+Search tools help researchers compare older forecasts.

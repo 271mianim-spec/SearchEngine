@@ -1,0 +1,5 @@
+Investigating a Security Incident
+A security team investigates unusual traffic on a network.
+Analysts use software to search logs for suspicious IP addresses and repeated events.
+A map of network devices helps explain how systems connect.
+Careful testing can reveal gaps in security rules.

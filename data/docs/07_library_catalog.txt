@@ -1,0 +1,5 @@
+Designing a Library Catalog
+A library catalog allows readers to search books by title, author, or topic.
+The software can build an index that maps words to book records.
+A set can store matching books without duplicates.
+Fast search helps readers discover relevant information.

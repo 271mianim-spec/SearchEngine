@@ -1,0 +1,5 @@
+Planning a Space Mission
+Space mission teams combine engineering, physics, and software.
+A robotic spacecraft uses sensors, navigation algorithms, and communication networks.
+Reliable software is important because a distant spacecraft is difficult to repair.
+Mission planning often includes a map of possible routes.

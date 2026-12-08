@@ -1,0 +1,17 @@
+MINI SEARCH ENGINE - STARTER
+
+Java 11 or newer. Open this project folder in VS Code / terminal.
+
+Compile: javac *.java
+Run:     java SearchMain
+Optional: java SearchMain data/docs
+
+All .txt files in data/docs are read at startup. Filenames are document IDs.
+Complete TODO 1-5 in SearchEngine.java. Other .java files are PROVIDED.
+You may modify any files or create classes for your meaningful extension.
+The starter intentionally compiles but finds no results until you write the methods.
+Normalization: lowercase letters/numbers, split on punctuation and whitespace,
+and ignore tokens shorter than 2 characters. There is no stop-word list.
+
+Include your own README.md and cite any permitted resources.
+Do not use AI-generated code or previously completed projects.

@@ -1,0 +1,5 @@
+Designing a Maze Game
+Game developers build a maze with rooms and passages.
+Graph algorithms help a player find a path from start to exit.
+Breadth first search uses a queue to find a shortest path in an unweighted graph.
+Developers test the game with different maze layouts.

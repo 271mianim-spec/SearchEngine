@@ -1,0 +1,5 @@
+Network Security Basics
+Cybersecurity protects computer networks, devices, and information.
+A firewall monitors network traffic and enforces security rules.
+Strong passwords, software updates, and careful access permissions protect systems.
+A security analyst may search network logs for unusual behavior.

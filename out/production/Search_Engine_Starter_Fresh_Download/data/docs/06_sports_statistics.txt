@@ -1,0 +1,5 @@
+Sports and Statistics
+Coaches study sports statistics to make decisions.
+They record scores, practice results, and performance trends.
+A program can use a map to connect each player to statistics.
+Data analysis helps coaches adjust training plans.

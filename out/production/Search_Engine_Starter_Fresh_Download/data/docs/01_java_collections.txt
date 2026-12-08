@@ -1,0 +1,5 @@
+Java Collections and Algorithms
+A Java program can choose a list, queue, set, or map based on its task.
+A hash map provides fast average lookup, while a set stores unique values.
+In a search engine, maps connect each word to the documents containing it.
+Testing an algorithm with small examples makes debugging easier.

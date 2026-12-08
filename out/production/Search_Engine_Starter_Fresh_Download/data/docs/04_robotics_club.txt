@@ -1,0 +1,5 @@
+Robotics Club Challenge
+Students in a robotics club program a robot to navigate a maze.
+The robot uses sensors to detect obstacles and algorithms to choose a route.
+A graph can model the maze, and a queue can support breadth first search.
+Testing the robot on new layouts improves reliability.
