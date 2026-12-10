@@ -23,6 +23,16 @@ public class SearchEngine {
      */
     public void indexDocument(String filename, String text) {
         // TODO: implement
+        Set<String> uniqueText = TextTokenizer.uniqueWords(text);
+
+        for (String term : uniqueText) {
+            Set<String> termSet = index.get(term);
+            if (termSet == null) {
+                termSet = new TreeSet<String>();
+                index.put(term, termSet);
+            }
+            termSet.add(filename);
+        }
     }
 
     /**
@@ -33,7 +43,7 @@ public class SearchEngine {
      */
     public Set<String> searchWord(String query) {
         // TODO: implement
-        return new TreeSet<>();
+        return new TreeSet<String>(index.get(query));
     }
 
     /**
