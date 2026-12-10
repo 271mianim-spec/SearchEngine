@@ -24,6 +24,14 @@ public class SearchEngine {
     public void indexDocument(String filename, String text) {
         // TODO: implement
         Set<String> uniqueText = TextTokenizer.uniqueWords(text);
+        documentWords.put(filename, uniqueText);
+
+        // IMPORTANT
+        // For an empty query, missing word, or a single-word search containing multiple
+        // distinct words, return an empty result. Removing a document only changes the
+        // in-memory index; it does not delete the source file.
+
+
 
         for (String term : uniqueText) {
             Set<String> termSet = index.get(term);
@@ -43,7 +51,11 @@ public class SearchEngine {
      */
     public Set<String> searchWord(String query) {
         // TODO: implement
-        return new TreeSet<String>(index.get(query));
+        Set<String> words = index.get(query);
+        if (words == null || words.isEmpty()) {
+            return new TreeSet<String>();
+        }
+        return new TreeSet<String>(words);
     }
 
     /**
@@ -53,7 +65,23 @@ public class SearchEngine {
      */
     public Set<String> searchAllWords(String query) {
         // TODO: implement
-        return new TreeSet<>();
+        String[] words = query.split("\\s+");
+
+        TreeSet<String> results = null;
+
+        for (String word : words) {
+            Set<String> wordSet = index.get(word);
+            if (wordSet == null) { continue; }
+            TreeSet<String> individualResults = new TreeSet<String>(wordSet);
+            if (results == null) {
+                results = new TreeSet<String>(individualResults);
+            } else {
+                results.removeIf(result -> !individualResults.contains(result));
+            }
+
+        }
+
+        return results;
     }
 
     /**
@@ -62,7 +90,24 @@ public class SearchEngine {
      */
     public Set<String> searchAnyWords(String query) {
         // TODO: implement
-        return new TreeSet<>();
+        String[] words = query.split("\\s+");
+
+        TreeSet<String> results = new TreeSet<String>();
+
+        for (String word : words) {
+            Set<String> wordSet = index.get(word);
+            if (wordSet == null) { continue; }
+            TreeSet<String> individualResults = new TreeSet<String>(wordSet);
+            if (individualResults.isEmpty()) {
+                continue;
+            }
+            for (String individual : individualResults) {
+                results.add(individual);
+            }
+
+        }
+
+        return results;
     }
 
     /**
@@ -73,7 +118,25 @@ public class SearchEngine {
      */
     public boolean removeDocument(String filename) {
         // TODO: implement
-        return false;
+
+        Set<String> words = documentWords.get(filename);
+        Set<String> wordsToRemove = new HashSet<>();
+        if (words == null) { return false; }
+        for (String word : words) {
+            Set<String> wordSet = index.get(word);
+            wordSet.remove(filename);
+            if (wordSet.isEmpty()) {
+                wordsToRemove.add(word);
+            }
+        }
+
+        for (String wordSet : wordsToRemove) {
+            index.remove(wordSet);
+        }
+
+        documentWords.remove(filename);
+
+        return true;
     }
 
     // PROVIDED: Accessors for the console menu and for checking your results.

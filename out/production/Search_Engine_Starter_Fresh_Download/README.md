@@ -28,4 +28,5 @@ missing terms, empty documents, replacing a document, and document removal.]
 
 ## Sources
 [List every permitted outside resource with enough information to locate it.]
-[Do not use AI-generated code or previously completed projects.]
+https://www.codecademy.com/resources/docs/java/strings/split
+https://www.geeksforgeeks.org/java/java-collection-removeif-method/
