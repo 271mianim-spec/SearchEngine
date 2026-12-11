@@ -34,10 +34,12 @@ public class SearchEngine {
 
 
         for (String term : uniqueText) {
-            Set<String> termSet = index.get(term);
+            String formattedTerm = term.toLowerCase();
+
+            Set<String> termSet = index.get(formattedTerm);
             if (termSet == null) {
                 termSet = new TreeSet<String>();
-                index.put(term, termSet);
+                index.put(formattedTerm, termSet);
             }
             termSet.add(filename);
         }

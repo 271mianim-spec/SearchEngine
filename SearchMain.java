@@ -51,15 +51,29 @@ public class SearchMain {
                     System.out.print("Search terms: ");
                     if (!in.hasNextLine()) return;
                     String query = in.nextLine();
-                    Set<String> matches = choice.equals("1") ? engine.searchWord(query)
-                            : choice.equals("2") ? engine.searchAllWords(query)
-                            : engine.searchAnyWords(query);
-                    display("Matches", matches);
+
+                    String formattedQuery = formatQuery(query);
+
+                    Set<String> matches = choice.equals("1") ? engine.searchWord(formattedQuery)
+                            : choice.equals("2") ? engine.searchAllWords(formattedQuery)
+                            : engine.searchAnyWords(formattedQuery);
+
+                    String[] matchesArray = matches.toArray(new String[0]);
+
+                    display("Matches", matchesArray);
                 } else {
                     System.out.println("Please enter one of the listed choices.");
                 }
             }
         }
+    }
+
+    private static String formatQuery(String query) {
+        String formattedQuery = query.trim().toLowerCase();
+        // source in sources readme
+        formattedQuery = formattedQuery.replaceAll("\\p{Punct}", "");
+        System.out.println("Query: " + formattedQuery);
+        return formattedQuery;
     }
 
     private static void display(String label, Set<String> names) {
@@ -68,6 +82,18 @@ public class SearchMain {
             System.out.println("  No matches.");
         } else {
             for (String name : names) System.out.println("  " + name);
+        }
+    }
+
+    private static void display(String label, String[] names) {
+        System.out.println(label + " (" + names.length + "):");
+        if (names.length == 0) {
+            System.out.println("  No matches.");
+        } else {
+            for (int i = 0; i < names.length; i++) {
+                String name = names[i];
+                System.out.println(i+". " + name);
+            }
         }
     }
 }
