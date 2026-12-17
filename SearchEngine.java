@@ -1,8 +1,4 @@
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 
 /** STUDENT WORK: build and query an inverted index using Maps and Sets. */
 public class SearchEngine {
@@ -23,6 +19,7 @@ public class SearchEngine {
      */
     public void indexDocument(String filename, String text) {
         // TODO: implement
+        removeDocument(filename);
         Set<String> uniqueText = TextTokenizer.uniqueWords(text);
         documentWords.put(filename, uniqueText);
 
@@ -31,15 +28,11 @@ public class SearchEngine {
         // distinct words, return an empty result. Removing a document only changes the
         // in-memory index; it does not delete the source file.
 
-
-
         for (String term : uniqueText) {
-            String formattedTerm = term.toLowerCase();
-
-            Set<String> termSet = index.get(formattedTerm);
+            Set<String> termSet = index.get(term);
             if (termSet == null) {
                 termSet = new TreeSet<String>();
-                index.put(formattedTerm, termSet);
+                index.put(term, termSet);
             }
             termSet.add(filename);
         }
@@ -53,7 +46,11 @@ public class SearchEngine {
      */
     public Set<String> searchWord(String query) {
         // TODO: implement
-        Set<String> words = index.get(query);
+        Set<String> splitQuery = TextTokenizer.uniqueWords(query);
+        if (splitQuery.size() != 1) {
+            return new TreeSet<String>();
+        }
+        Set<String> words = index.get(splitQuery.iterator().next());
         if (words == null || words.isEmpty()) {
             return new TreeSet<String>();
         }
@@ -67,13 +64,15 @@ public class SearchEngine {
      */
     public Set<String> searchAllWords(String query) {
         // TODO: implement
-        String[] words = query.split("\\s+");
+        Set<String> words = TextTokenizer.uniqueWords(query);
 
         TreeSet<String> results = null;
 
         for (String word : words) {
             Set<String> wordSet = index.get(word);
-            if (wordSet == null) { continue; }
+            if (wordSet == null) {
+                return new TreeSet<String>();
+            }
             TreeSet<String> individualResults = new TreeSet<String>(wordSet);
             if (results == null) {
                 results = new TreeSet<String>(individualResults);
@@ -81,6 +80,10 @@ public class SearchEngine {
                 results.removeIf(result -> !individualResults.contains(result));
             }
 
+        }
+
+        if (results == null) {
+            return new TreeSet<String>();
         }
 
         return results;
@@ -92,7 +95,7 @@ public class SearchEngine {
      */
     public Set<String> searchAnyWords(String query) {
         // TODO: implement
-        String[] words = query.split("\\s+");
+        Set<String> words = TextTokenizer.uniqueWords(query);
 
         TreeSet<String> results = new TreeSet<String>();
 
@@ -103,9 +106,9 @@ public class SearchEngine {
             if (individualResults.isEmpty()) {
                 continue;
             }
-            for (String individual : individualResults) {
-                results.add(individual);
-            }
+
+            // source in sources
+            results.addAll(individualResults);
 
         }
 

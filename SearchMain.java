@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Set;
 import java.util.Scanner;
 
@@ -7,11 +8,14 @@ import java.util.Scanner;
 public class SearchMain {
     public static void main(String[] args) {
         Path folder = Path.of(args.length > 0 ? args[0] : "data/docs");
+        HashMap<String, String> originalText = new HashMap<>();
         SearchEngine engine = new SearchEngine();
         try {
             for (Path file : DocumentLoader.textFiles(folder)) {
                 String documentName = file.getFileName().toString();
-                engine.indexDocument(documentName, DocumentLoader.read(file));
+                String fileText = DocumentLoader.read(file);
+                originalText.put(documentName, fileText);
+                engine.indexDocument(documentName, fileText);
             }
         } catch (IOException e) {
             System.err.println("Cannot load documents: " + e.getMessage());
@@ -52,28 +56,56 @@ public class SearchMain {
                     if (!in.hasNextLine()) return;
                     String query = in.nextLine();
 
-                    String formattedQuery = formatQuery(query);
-
-                    Set<String> matches = choice.equals("1") ? engine.searchWord(formattedQuery)
-                            : choice.equals("2") ? engine.searchAllWords(formattedQuery)
-                            : engine.searchAnyWords(formattedQuery);
+                    Set<String> matches = choice.equals("1") ? engine.searchWord(query)
+                            : choice.equals("2") ? engine.searchAllWords(query)
+                            : engine.searchAnyWords(query);
 
                     String[] matchesArray = matches.toArray(new String[0]);
 
                     display("Matches", matchesArray);
+
+                    if (matchesArray.length == 0) {
+                        continue;
+                    }
+
+                    System.out.println("\nEnter the corresponding number to open that result. (Type `back` to go back to menu)");
+                    System.out.print("> ");
+                    String matchQueryString = in.nextLine();
+                    if (matchQueryString.equalsIgnoreCase("back")) {
+                        continue;
+                    }
+                    try {
+                        int matchQuery = Integer.parseInt(matchQueryString)-1;
+                        if (matchQuery >= 0 && matchQuery < matchesArray.length) {
+                            String fileToOpen = matchesArray[matchQuery];
+                            System.out.println("___");
+                            System.out.println("File Name: " + fileToOpen+"\n___");
+                            System.out.println("Matched words are surrounded by red \u001B[31m*stars*\u001B[0m");
+
+                            String docText = originalText.get(fileToOpen);
+                            String highlightedDocText = docText;
+
+                            Set<String> queryUniqueWords = TextTokenizer.uniqueWords(query);
+                            for  (String word : queryUniqueWords) {
+                                highlightedDocText = highlightedDocText.replaceAll("(?i)"+word, "\u001B[31m*$0*\u001B[0m");
+                            }
+
+
+
+                            System.out.println(highlightedDocText);
+                            System.out.println("---");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid query string. You will be sent back to the menu.");
+
+                    }
+
+
                 } else {
                     System.out.println("Please enter one of the listed choices.");
                 }
             }
         }
-    }
-
-    private static String formatQuery(String query) {
-        String formattedQuery = query.trim().toLowerCase();
-        // source in sources readme
-        formattedQuery = formattedQuery.replaceAll("\\p{Punct}", "");
-        System.out.println("Query: " + formattedQuery);
-        return formattedQuery;
     }
 
     private static void display(String label, Set<String> names) {
@@ -92,7 +124,7 @@ public class SearchMain {
         } else {
             for (int i = 0; i < names.length; i++) {
                 String name = names[i];
-                System.out.println(i+". " + name);
+                System.out.println((i+1)+" - " + name);
             }
         }
     }
